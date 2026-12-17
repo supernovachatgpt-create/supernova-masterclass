@@ -267,10 +267,9 @@ function done(){
   var waText="ده تسجيلي في "+TITLE+". ملف الـ PDF مرفق.";
   var wa=el("a",{class:"btn wa",href:"https://wa.me/?text="+encodeURIComponent(waText),target:"_blank",rel:"noopener",text:"افتح واتساب وارفق الملف",hidden:""});
   var share=el("button",{class:"btn wa",type:"button",text:"ابعت الـ PDF على واتساب",disabled:""});
-  var dl=el("button",{class:"btn ghost",type:"button",text:"نزّل الـ PDF",disabled:""});
   function ready(){
     if(!pdfFile){try{pdfFile=makePdf();}catch(e){note.textContent="معرفناش نجهز الـ PDF. جرّب متصفح تاني زي Chrome أو Safari.";return;}}
-    share.removeAttribute("disabled");dl.removeAttribute("disabled");
+    share.removeAttribute("disabled");
   }
   var fontsReady=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
   Promise.race([fontsReady,new Promise(function(r){setTimeout(r,1500);})]).then(function(){setTimeout(ready,50);});
@@ -286,7 +285,6 @@ function done(){
         .catch(function(e){if(e&&e.name==="AbortError")return;fallback();});
     }else fallback();
   });
-  dl.addEventListener("click",function(){if(pdfFile){download(pdfFile);note.textContent="الملف نزل على جهازك.";}});
   var star=document.createElementNS("http://www.w3.org/2000/svg","svg");star.setAttribute("viewBox","0 0 100 100");star.setAttribute("class","star");star.setAttribute("aria-hidden","true");
   var p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M50 2 L57 36 L70 30 L64 43 L98 50 L64 57 L70 70 L57 64 L50 98 L43 64 L30 70 L36 57 L2 50 L36 43 L30 30 L43 36 Z");p.setAttribute("fill","#c9b6ff");star.appendChild(p);
   return el("section",{class:"done"},[
@@ -294,8 +292,7 @@ function done(){
     el("h2",{text:first?"تمام يا "+first+"، إجاباتك جاهزة":"إجاباتك جاهزة"}),
     el("p",{class:"hint",text:"فاضل خطوة واحدة: ابعت ملف الـ PDF على واتساب عشان تسجيلك يتأكد."}),
     el("ul",{class:"sum"},Q.map(function(q){return el("li",null,[el("b",{text:q.label}),el("span",isLtr(q)?{dir:"ltr",text:(A[q.id]||"").trim()||"—"}:{text:(A[q.id]||"").trim()||"—"})]);})),
-    el("div",null,[el("div",{class:"actions"},[share,wa,dl,
-      el("button",{class:"btn ghost",type:"button",text:"عدّل إجاباتك",on:{click:function(){go(0);}}})]),note])
+    el("div",null,[el("div",{class:"actions"},[share,wa]),note])
   ]);
 }
 
